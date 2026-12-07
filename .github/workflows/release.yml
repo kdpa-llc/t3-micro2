@@ -71,13 +71,14 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
           persist-credentials: true
 
-      # npm trusted publishing (OIDC) needs npm >= 11.5.1 and Node >= 22.14.0;
-      # Node 24 ships a new enough npm. The package trusts this workflow on
-      # npmjs.com, so there is no npm token to store.
+      # semantic-release 26 needs Node >= 26.13.0. Node 26 ships npm 12, which
+      # also satisfies npm trusted publishing (OIDC)'s npm >= 11.5.1 and Node
+      # >= 22.14.0 requirements. The package trusts this workflow on npmjs.com,
+      # so there is no npm token to store.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24.x"
+          node-version: "26.x"
 
       - name: Verify npm supports trusted publishing
         run: |
